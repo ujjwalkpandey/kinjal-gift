@@ -1,0 +1,51 @@
+// components/layout.jsx
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+export default function Layout({ children }) {
+  const router = useRouter();
+  
+  const navItems = [
+    { name: "Our Story", path: "/" },
+    { name: "Scrapbook", path: "/timeline" },
+    { name: "Reminders", path: "/whyiloveyou" }
+  ];
+
+  return (
+    <div className="min-h-screen bg-neutral-950 text-neutral-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-300">
+      <header className="sticky top-0 z-50 bg-neutral-950/80 backdrop-blur-md border-b border-neutral-900 px-4">
+        <div className="max-w-4xl mx-auto h-16 flex items-center justify-between">
+          <Link href="/" className="font-serif font-bold text-amber-500 tracking-wide text-lg">
+            K 🤍 U
+          </Link>
+          <nav className="flex space-x-1 bg-neutral-900/60 p-1 rounded-xl border border-neutral-800/50">
+            {navItems.map((item) => {
+              const isActive = router.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'bg-amber-500 text-neutral-950 font-semibold shadow-md shadow-amber-500/10'
+                      : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/50'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      <main className="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+        {children}
+      </main>
+
+      <footer className="border-t border-neutral-900/60 py-6 text-center text-[11px] font-mono tracking-wider text-neutral-600 uppercase">
+        Built with 🤍 for my favorite doctor
+      </footer>
+    </div>
+  );
+}
